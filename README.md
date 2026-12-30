@@ -1,42 +1,21 @@
-<div align="right">
+# 豆包自由版 · 浏览器扩展
 
-**[English](README.md)** · [简体中文](README.zh-CN.md)
+我把豆包网页中的图片、视频下载操作整理成浏览器扩展，也保留了实验性的 15 秒时长参数开关，方便在同一个界面中操作。
 
-</div>
+## 从这里开始
 
-# doubao-free
+| 文件或目录 | 内容 |
+| --- | --- |
+| [manifest.json](manifest.json) | Manifest V3 配置与权限 |
+| [content.js](content.js) | 页面交互、媒体识别与参数设置 |
+| [forwarder.js](forwarder.js) | 页面与扩展消息转发 |
+| [background.js](background.js) | 下载与后台处理 |
+| [popup.html](popup.html) | 扩展弹窗界面 |
 
-A Chrome extension for interacting with the Doubao web client more freely — gets past common interface limits.
+## 使用方法
 
-<sub>Chrome MV3 · 11 files</sub>
+下载完整仓库，在 Chrome 或 Edge 的扩展管理页开启开发者模式，选择「加载已解压的扩展程序」并载入仓库目录。启用后刷新豆包网页，从弹窗查看开关，再使用页面中的下载按钮。
 
----
+## 当前状态
 
-## What it does
-
-The Doubao web page restricts certain interactions. This extension works around them at the browser level.
-
-## The parts
-
-```
-src/ (or extension root)
-├── manifest.json      MV3 manifest
-├── content/           runs in the page context
-└── background/        service worker
-```
-
-As a Manifest V3 extension it separates page-context content scripts from the background service worker, and keeps the boundary that Chrome enforces.
-
-## Installing
-
-1. Load the unpacked extension: chrome://extensions → Developer mode → Load unpacked → select this folder
-2. Enable it
-3. Open Doubao in the browser
-
-## Note
-
-Read the intent of the extension before relying on it. The scripts modify page behaviour, so make sure the package matches what you expect it to do. Kept public for reference and study of the MV3 pattern.
-
-## License
-
-MIT
+扩展依赖豆包网页结构与返回数据。15 秒开关修改请求中的时长参数，实际是否接受和生成成功由服务端决定；下载按钮是否出现取决于页面提供的媒体数据。
